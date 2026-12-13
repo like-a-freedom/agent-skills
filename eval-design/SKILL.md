@@ -1,8 +1,10 @@
 ---
 name: eval-design
-description: "Design and review evaluations of ML/LLM systems, including retrieval and tool-using agents. Use for eval specifications, benchmark audits, scoring and comparison plans; not routine software unit-test authoring."
+description: "Design and review evaluations of ML/LLM systems, including retrieval and tool-using agents. Use when writing an eval specification, auditing a benchmark or accuracy report, or planning metrics, graders, sample sizes, and statistical comparisons. Not for: explaining what A/B testing or benchmarks are, or routine software unit-test authoring."
 metadata:
+  version: "1.1"
   knowledge-reviewed: "2026-11-24"
+  tags: ["evals", "llm-evaluation", "benchmarks", "statistics", "graders"]
 ---
 
 # Eval Design

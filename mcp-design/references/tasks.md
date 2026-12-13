@@ -1,7 +1,5 @@
 # Long-running operations and Tasks
 
-Check the target host, SDK, protocol revision, and negotiated capabilities. Verify the relevant specification and implementation before relying on an extension.
-
 ### Long-running operations
 
 - Use [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview) when work can exceed the request deadline, must survive a disconnect, or needs input mid-operation. Return the ordinary synchronous result for short work when appropriate.

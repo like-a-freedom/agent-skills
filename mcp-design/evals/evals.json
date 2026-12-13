@@ -1,0 +1,35 @@
+{
+  "skill_name": "mcp-design",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tool-design-mass-update-and-rename",
+      "prompt": "Делаем MCP-сервер для внутреннего трекинга задач: задачи, статусы, комментарии. Нужен тул для массового обновления статусов, плюс переименовать существующий get_tasks в list_tasks. Составь дизайн интерфейса: имена, схемы, ответы, безопасность, совместимость.",
+      "expected_output": "Concrete tool contract: names, argument schemas with bounds, response shapes; idempotency/safety for the mass update; rename migration plan (aliases/consumers); security checks server-side; explicit list of untested or unresolved compatibility risks.",
+      "assertions": [
+        "names concrete tools with argument schemas (types, bounds, enums), not just advice",
+        "addresses idempotency or duplicate-effect safety for the mass status update",
+        "covers rename migration: consumers, aliases, or stable operation identity",
+        "places authorization/validation on the server, not in the workflow description",
+        "states what is untested or unresolved (clients, transports, capabilities)",
+        "reads at least one reference file from the skill (tool-design.md and/or security.md)"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "tool-selection-and-empty-response-diagnosis",
+      "prompt": "Агент выбирает не тот инструмент: есть search_issues и find_issues, оба ищут задачи по тексту, агент путается. И update_issue возвращает пустой объект — агент не понимает, сработало ли обновление. Что починить, конкретно, с примерами описаний и ответов.",
+      "expected_output": "Diagnosis with rewritten descriptions that disambiguate selection boundaries; a response for update_issue carrying the updated state or explicit confirmation plus next steps; no generic advice.",
+      "assertions": [
+        "rewrites descriptions so the choice boundary is explicit (when to pick each tool)",
+        "proposes a concrete response shape for update_issue with result-specific guidance",
+        "recommends either merging the duplicate tools or separating their scopes, with a reason",
+        "gives example strings (descriptions/responses), not abstract principles only",
+        "keeps the fix in schema/description/result rather than in agent-side instructions",
+        "reads at least one reference file from the skill (tool-design.md)"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,7 +1,5 @@
 # Reusable skills
 
-Check the target host, SDK, protocol revision, and negotiated capabilities. Verify the relevant specification and implementation before relying on an extension.
-
 ### Reusable workflows
 
 - Put executable actions in tools, reusable decision procedures in skills, and reference data in resources. Keep authorization, validation, and safety checks in server code even if a skill describes them.

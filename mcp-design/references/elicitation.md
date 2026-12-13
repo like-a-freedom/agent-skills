@@ -1,7 +1,5 @@
 # Input and approval during work
 
-Check the target host, SDK, protocol revision, and negotiated capabilities. Verify the relevant specification and implementation before relying on an extension.
-
 ### Input and approval during work
 
 - Use [elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation) for missing information or approval at the point it is needed. Before a consequential write, show the exact target, action, cost or irreversible effect, and ask for a specific decision. Bind acceptance to that proposed action; revalidate before applying it if the target or price changed.

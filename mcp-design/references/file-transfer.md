@@ -1,7 +1,5 @@
 # Files and context cost
 
-Check the target host, SDK, protocol revision, and negotiated capabilities. Verify the relevant specification and implementation before relying on an extension.
-
 ### Files and context cost
 
 - When a workflow needs a PDF, image, or spreadsheet, consider the [experimental File Uploads extension](https://github.com/modelcontextprotocol/experimental-ext-file-uploads) to transfer bytes outside model context. Verify support in both host and server and pin the compatible extension revision; the extension can change.

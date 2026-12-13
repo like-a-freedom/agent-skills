@@ -1,9 +1,9 @@
 ---
 name: mcp-design
-description: Design, review, and improve MCP servers and tools, including discoverability, schemas, responses, compatibility, and verification. Use when implementing or reviewing an MCP surface or diagnosing incorrect tool selection or use.
+description: "Design, review, and improve MCP servers and tools: tool names, schemas, responses, user approval flows, compatibility, and verification. Use when building or reviewing an MCP server surface, or diagnosing wrong tool selection, empty responses, or missing confirmation before dangerous actions. Not for: implementing MCP clients or transports, or debugging a running server."
 metadata:
-  version: "2.6"
-  author: "mcp-design-skill"
+  version: "2.7"
+  knowledge-reviewed: "2026-12-13"
   tags: ["mcp", "ai-agents", "tool-design", "intent-driven", "conformance"]
 ---
 

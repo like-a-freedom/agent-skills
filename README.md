@@ -4,7 +4,7 @@ Personal agent skills for designing MCP servers and evaluating AI systems.
 
 | Skill | What it does |
 |---|---|
-| [`mcp-design`](mcp-design/SKILL.md) | Design, review, and improve MCP servers and tools: discoverability, schemas, responses, protocol compatibility, security boundaries, verification. |
+| [`mcp-design`](mcp-design/SKILL.md) | Design, review, and improve MCP servers and tools: discoverability, schemas, responses, user approval flows, protocol compatibility, security boundaries, verification. |
 | [`eval-design`](eval-design/SKILL.md) | Design and review evaluations of ML/LLM systems: specs, data and graders, statistics, agent/tool evaluation, benchmark maintenance. |
 
 Both skills use progressive disclosure: the `SKILL.md` entrypoint is short, and details load from `references/` only when a task needs them.
@@ -23,9 +23,9 @@ tome update                                     # pull later revisions
 
 ## Conventions
 
-- Each skill directory contains `SKILL.md` plus optional `references/` and `agents/` files.
-- `metadata.version` (`mcp-design`) and `metadata.knowledge-reviewed` (`eval-design`) mark the knowledge baseline; bump them when content changes materially.
-- Local links inside a skill must stay within that skill's directory.
+- **Skill layout**: `SKILL.md` (entrypoint), `references/` (loaded on demand), optional `agents/openai.yaml` (display name and short description for Codex/OpenAI-compatible skill pickers), and optional `evals/evals.json` (behavioral test prompts and assertions).
+- **Versioning**: [CHANGELOG.md](CHANGELOG.md) tracks repository releases with SemVer. Each `SKILL.md` frontmatter tracks its own `metadata.version` (skill revision), `metadata.knowledge-reviewed` (date primary technical claims were verified), and `metadata.tags`.
+- **Links**: local links inside a skill must stay within that skill's directory.
 
 ## Validation
 

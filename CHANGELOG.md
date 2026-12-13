@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-13
+
+- `mcp-design` v2.7: refine trigger `description` (elicitation/approval flows and client/runtime debugging exclusions), unify `metadata` (`version`, `knowledge-reviewed`, `tags`), remove repeated header boilerplate from four reference files, add `evals/evals.json`.
+- `eval-design` v1.1: refine trigger `description` (concrete design/audit triggers and concept-explanation exclusions), unify `metadata` (`version`, `knowledge-reviewed`, `tags`), add `evals/evals.json`.
+- `README.md`: document `agents/openai.yaml`, `evals/evals.json`, and repository vs. per-skill versioning.
+
 ## 1.0.0 — 2026-12-13
 
 - `mcp-design` v2.6: tool design, protocol compatibility (dual-era MCP 2026-07-28), Tasks, Skills, elicitation, file transfer, security boundaries, verification.

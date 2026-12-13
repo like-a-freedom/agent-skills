@@ -1,0 +1,37 @@
+{
+  "skill_name": "eval-design",
+  "evals": [
+    {
+      "id": 1,
+      "name": "rag-comparison-eval-spec",
+      "prompt": "Сравниваем две RAG-конфигурации для бота поддержки. Спроектируй, что измерять, на каких данных, какими грейдерами и что считать достаточным для решения «раскатывать или нет».",
+      "expected_output": "Decision-first spec: separates retrieval scoring from answer correctness; declares data splits, denominators, controls (known-good, shortcut, abstention), thresholds/margins before the run, and states what the evidence will not establish.",
+      "assertions": [
+        "starts from the decision/claim rather than from a metric list",
+        "separates retrieval quality from answer correctness/grounding",
+        "declares denominators, exclusions, or splits before looking at results",
+        "includes controls that catch shortcuts or score inflation (known-good/known-bad/abstention)",
+        "states thresholds or margins as chosen before the confirmatory run, not invented after",
+        "says what the result will not establish (e.g., field prevalence, user outcomes)",
+        "reads at least one reference file from the skill (design-contract.md and/or data-and-graders.md)"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "eval-report-audit",
+      "prompt": "Коллега прислал отчёт: «точность выросла с 82% до 91%, тестили на 300 примерах, LLM-судья ставил оценки, раскатили». Проведи аудит: что подтверждено, что нет, и какие 3–5 проверок важнее всего провести.",
+      "expected_output": "Separates claims into supported/unsupported/unknown (significance with n=300 unstated, judge validity unvalidated, selection of 300 unknown, no baseline conditions); 3-5 prioritized checks; no invented numbers.",
+      "assertions": [
+        "separates the report into supported, unsupported, and unknown claims",
+        "flags judge (LLM-as-judge) validation as missing or unproven",
+        "flags the sampling/selection of the 300 examples as unknown",
+        "does not invent statistics (no fabricated p-values or intervals)",
+        "prioritizes 3-5 concrete checks rather than a generic list",
+        "notes that release happened without stated decision criteria or that criteria are unknown",
+        "reads at least one reference file from the skill (statistics-and-comparisons.md and/or data-and-graders.md)"
+      ],
+      "files": []
+    }
+  ]
+}
