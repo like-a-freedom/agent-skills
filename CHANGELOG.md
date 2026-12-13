@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 — 2026-12-13
+
+- Move `mcp-design/` and `eval-design/` under `skills/` (`skills/mcp-design/`, `skills/eval-design/`) to match the canonical Agent Skills layout, enable `tome` sparse-checkout without full-clone fallback, and support `npx skills add`.
+- Update `scripts/validate.sh` (`skills/*/SKILL.md`, `evals/evals.json` JSON validation) and `README.md` paths.
+- Upgrade note for existing `tome` installs: full `tome update` migrates automatically; partial or targeted installs (`@<skill>`) should re-run `tome add like-a-freedom/agent-skills@<skill>`.
+
 ## 1.1.0 — 2026-12-13
 
 - `mcp-design` v2.7: refine trigger `description` (elicitation/approval flows and client/runtime debugging exclusions), unify `metadata` (`version`, `knowledge-reviewed`, `tags`), remove repeated header boilerplate from four reference files, add `evals/evals.json`.

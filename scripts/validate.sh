@@ -6,25 +6,39 @@ cd "$(dirname "$0")/.."
 fail=0
 err() { echo "FAIL: $*" >&2; fail=1; }
 
-# 1. Every skill directory has SKILL.md with name + description frontmatter.
-for skill_md in */SKILL.md; do
-  [ -e "$skill_md" ] || continue
+# 1. Every skill directory under skills/ has SKILL.md with name + description frontmatter.
+shopt -s nullglob
+skill_mds=(skills/*/SKILL.md)
+shopt -u nullglob
+if [ "${#skill_mds[@]}" -eq 0 ]; then
+  err "no skills found under skills/*/SKILL.md"
+fi
+
+for skill_md in "${skill_mds[@]}"; do
   dir=$(dirname "$skill_md")
+  skill_name=$(basename "$dir")
   head -1 "$skill_md" | grep -q '^---$' || err "$skill_md: missing opening frontmatter delimiter"
   grep -q '^name:' "$skill_md" || err "$skill_md: missing 'name'"
   grep -q '^description:' "$skill_md" || err "$skill_md: missing 'description'"
   # name in frontmatter must match directory name
   fm_name=$(grep '^name:' "$skill_md" | head -1 | awk '{print $2}')
-  [ "$fm_name" = "$dir" ] || err "$skill_md: name '$fm_name' != directory '$dir'"
+  [ "$fm_name" = "$skill_name" ] || err "$skill_md: name '$fm_name' != directory '$skill_name'"
 done
 
-# 2. Local links resolve and stay inside their skill directory.
+# 2. Local links resolve and stay inside their skill directory; evals JSON is valid.
 python3 - <<'PY'
-import re, sys
+import json, re, sys
 from pathlib import Path
+
+root = Path(".").resolve()
 fail = False
-for p in Path(".").rglob("*.md"):
-    skill = p.parts[0] if len(p.parts) > 1 else "."
+for p in root.rglob("*.md"):
+    rel = p.relative_to(root)
+    skill_root = (
+        (root / "skills" / rel.parts[1])
+        if len(rel.parts) >= 3 and rel.parts[0] == "skills"
+        else None
+    )
     for s in re.findall(r"\]\(([^)]+)\)", p.read_text()):
         if "://" in s or s.startswith("#") or s.startswith("mailto:"):
             continue
@@ -33,11 +47,19 @@ for p in Path(".").rglob("*.md"):
             continue
         target = (p.parent / target_part).resolve()
         if not target.exists():
-            print(f"FAIL: {p}: broken link {s}", file=sys.stderr)
+            print(f"FAIL: {rel}: broken link {s}", file=sys.stderr)
             fail = True
-        elif skill != "." and skill not in target.parts:
-            print(f"FAIL: {p}: link escapes skill directory: {s}", file=sys.stderr)
+        elif skill_root is not None and not target.is_relative_to(skill_root):
+            print(f"FAIL: {rel}: link escapes skill directory: {s}", file=sys.stderr)
             fail = True
+
+for p in root.glob("skills/*/evals/evals.json"):
+    try:
+        json.loads(p.read_text())
+    except Exception as exc:
+        print(f"FAIL: {p.relative_to(root)}: invalid JSON: {exc}", file=sys.stderr)
+        fail = True
+
 sys.exit(1 if fail else 0)
 PY
 
