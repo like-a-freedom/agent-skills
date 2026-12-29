@@ -1,14 +1,19 @@
-# Files and context cost
+# Experimental file transfers
 
-## Experimental transfer contract
+For a PDF, image or spreadsheet, consider the [experimental File Uploads extension](https://github.com/modelcontextprotocol/experimental-ext-file-uploads). Check host and server support. Pin the [reviewed draft](https://github.com/modelcontextprotocol/experimental-ext-file-uploads/blob/main/specification/draft/file-uploads.md) because it can change. If either side lacks support, offer an existing authorized upload path or explain the limitation. Never assume a server can read client-local paths.
 
-- When a workflow needs a PDF, image, or spreadsheet, consider the [experimental File Uploads extension](https://github.com/modelcontextprotocol/experimental-ext-file-uploads) to transfer bytes outside model context. Verify support in both host and server and pin the compatible extension revision; the extension can change.
-- For the [reviewed upload draft](https://github.com/modelcontextprotocol/experimental-ext-file-uploads/blob/main/specification/draft/file-uploads.md), request the upload before creating a task. On retry, verify `requestState` and its binding to tool, arguments, and authenticated principal; confirm actual bytes at storage, enforce size and type, and verify any required digest before executing or creating the task. For unsafe-to-repeat calls, consume request state atomically as specified. A lost retry response leaves the outcome unknown; do not automatically repeat unless it is known not to have run. Use an idempotency key for a new call when duplicate effects matter.
-- Authorize access, set retention and cleanup, and return actionable errors for rejected or expired files. Test missing bytes, changed arguments or principal, duplicate retries, unknown outcomes, limits, isolation, and cleanup. For unsupported clients, document an existing authorized upload path or report the limitation; never assume a server can read a client-local path.
-- Keep transfer targets and file bytes out of model context. For an out-of-band upload return `input_required` with protected, expiring `requestState` and no `inputRequests`. Put one target per requested file in `result._meta["io.modelcontextprotocol/files"].uploads`. Match `fileId` and exactly one of `url` or `path`. Issue the upload request once. After every target succeeds with 2xx, retry with a fresh ID, unchanged tool and arguments and exact state. Do not replay earlier input responses. Bind every target to the call and expire it no later than its state. A zero-byte file with no data needs no upload target.
-- For downloads check client support, enforce size and verify any supplied digest before use. Reject redirects and treat target 401/403 as transfer failures. With `credentials: "omit"` send no ambient credentials. Allow `include` only on an MCP path or same-origin URL under the draft's rules. Stdio accepts only URL targets with `omit`. Never forward caller tokens upstream. Do not put signed URLs in logs, `content` or `structuredContent`.
+## Check the target before transfer
 
-## Discovery cost
+- Keep targets and bytes out of model context. Keep signed URLs out of logs, `content` and `structuredContent`.
+- With `credentials: "omit"` send no ambient credentials. Allow `include` only on an MCP path or same-origin URL under the draft's rules. Stdio accepts only URL targets with `omit`. Never forward caller tokens upstream.
+- Reject redirects. Treat target 401/403 as transfer failures. For downloads check client support, enforce size and verify any supplied digest before use.
 
-- Tool search and deferred loading are host-specific. Measure discovery success, context tokens, and extra calls with representative tasks in each target host. Keep names and descriptions searchable; do not claim a fixed token reduction without a measurement.
-- Prefer host-native deferred loading over server-side tool search and proxy execution. A server-local index cannot see other servers by default. A generic proxy can hide individual operations from host policy. If you must ship server-side search for hosts without native deferred loading, keep it opt-in, split execution proxies by risk level (such as read, write, and delete), and enforce per-tool authorization on the server.
+## Upload before creating a task
+
+1. Request an out-of-band upload once. Return `input_required` with protected, expiring `requestState` and no `inputRequests`. A zero-byte file without data needs no target.
+2. Put one target per requested file in `result._meta["io.modelcontextprotocol/files"].uploads`. Match `fileId` and exactly one of `url` or `path`. Bind each target to the call. It must expire no later than its state.
+3. After every target returns 2xx, retry with a fresh ID, unchanged tool and arguments and exact state. Do not replay earlier input responses.
+4. Verify `requestState` against the tool, arguments and authenticated principal. Confirm stored bytes, size, type and any required digest before execution or task creation. For unsafe-to-repeat calls, consume state atomically.
+5. If the retry response is lost, the outcome is unknown. Do not repeat automatically unless you know the call never ran. Use an idempotency key for a new call when duplicates matter.
+
+Authorize access and define retention and cleanup. Explain how to recover from rejected or expired files. Test missing bytes, changed arguments or principal, duplicate retries, unknown outcomes, limits, isolation and cleanup.

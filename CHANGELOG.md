@@ -2,9 +2,25 @@
 
 ## Unreleased
 
-- `mcp-design` v2.8 checks MCP `2026-07-28` against dated schemas and separates core, legacy and extension behavior. Expand guidance and behavioral tests for HTTP errors, cache isolation, cancellation, OAuth, task input and file transfers.
+## [2.1.0] - 2026-12-29
 
-- `eval-design` v1.2 adds guidance on incomplete retrieval labels, judge error, paired sample sizes, missing results, noninferiority and production experiments. Expand the behavioral suite from two to ten tasks and score decisions instead of file reads.
+### Added
+
+- `mcp-design` 2.8 covers discovery, cache isolation, subscriptions and OAuth for MCP `2026-07-28`. It separates core requirements, older revisions and optional extensions.
+- `eval-design` 1.2 covers incomplete retrieval labels, judge calibration, paired sample sizes, missing outcomes, noninferiority and field experiments.
+- The repository now includes 16 MCP scenarios and 10 evaluation scenarios. Each tests the answer against explicit criteria.
+
+### Changed
+
+- Both skills link directly to focused references. Load only the guidance needed for the decision.
+- Repository validation now flags reference files missing from the skill entry point.
+
+### Fixed
+
+- `mcp-design` distinguishes protocol errors from tool failures, interrupted requests from cancelled tasks and consent to open a URL from completed authorization.
+- `eval-design` distinguishes event counts from affected users and keeps missing outcomes visible in release decisions.
+
+[2.1.0]: https://github.com/like-a-freedom/agent-skills/compare/3caa4f2bf0ac483c16733dc8971537712984fcd3...v2.1.0
 
 ## 2.0.0 — 2026-12-13
 

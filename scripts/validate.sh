@@ -25,13 +25,14 @@ for skill_md in "${skill_mds[@]}"; do
   [ "$fm_name" = "$skill_name" ] || err "$skill_md: name '$fm_name' != directory '$skill_name'"
 done
 
-# 2. Local links resolve and stay inside their skill directory; evals JSON is valid.
+# 2. Check local links, direct access to references and eval JSON.
 python3 - <<'PY'
 import json, re, sys
 from pathlib import Path
 
 root = Path(".").resolve()
 fail = False
+entry_links = set()
 for p in root.rglob("*.md"):
     rel = p.relative_to(root)
     skill_root = (
@@ -39,7 +40,15 @@ for p in root.rglob("*.md"):
         if len(rel.parts) >= 3 and rel.parts[0] == "skills"
         else None
     )
-    for s in re.findall(r"\]\(([^)]+)\)", p.read_text()):
+    body = p.read_text()
+    if skill_root and p == skill_root / "SKILL.md":
+        # A link in a code example does not guide reference selection.
+        prose = re.sub(r"^---\n.*?\n---\n", "", body, count=1, flags=re.S)
+        prose = re.sub(r"^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1\s*$", "", prose, flags=re.M | re.S)
+        prose = re.sub(r"<!--.*?-->|(`+)[^\n]*?\1", "", prose, flags=re.S)
+        for link in re.findall(r"\]\(((?:\./)?references/[^)]+)\)", prose):
+            entry_links.add((p.parent / link.split("#")[0]).resolve())
+    for s in re.findall(r"\]\(([^)]+)\)", body):
         if "://" in s or s.startswith("#") or s.startswith("mailto:"):
             continue
         target_part = s.split("#")[0]
@@ -52,6 +61,11 @@ for p in root.rglob("*.md"):
         elif skill_root is not None and not target.is_relative_to(skill_root):
             print(f"FAIL: {rel}: link escapes skill directory: {s}", file=sys.stderr)
             fail = True
+
+for ref in root.glob("skills/*/references/**/*.md"):
+    if ref.resolve() not in entry_links:
+        print(f"FAIL: link {ref.relative_to(root)} directly from its SKILL.md", file=sys.stderr)
+        fail = True
 
 for p in root.glob("skills/*/evals/evals.json"):
     try:

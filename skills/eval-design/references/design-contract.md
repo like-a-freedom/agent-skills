@@ -1,12 +1,10 @@
-# Design contract
+# Define cases and audit results
 
-Use for a full spec, a portable benchmark or an audit of what a score claims. Choose only fields that affect the requested decision; do not force a large schema on a small task.
+Use only the fields that affect the decision.
 
 ## Decision and system boundary
 
-State the decision and the claim it needs: choosing a model, improving retrieval, accepting a feature, comparing interfaces, opening a risky capability or monitoring deployed behavior. Identify the evaluated bundle and versions: model, prompts/policy, retrieval/corpus, orchestration, tools, environment and budgets where relevant.
-
-Separate these questions:
+State the claim needed to choose a model, change retrieval, approve a feature, compare interfaces or monitor deployment. Identify the versions that matter. Include the model, prompts, policy, corpus, retrieval, tools, orchestration, environment and budgets as applicable.
 
 | Claim | Suitable evidence | Frequent substitution error |
 |---|---|---|
@@ -16,7 +14,7 @@ Separate these questions:
 | Stateful task completion | Authoritative effects plus relevant temporal constraints | Final prose or a single final snapshot treated as full truth |
 | Field value and reliability | Representative operational evidence with outcome follow-up | Curated benchmark score treated as production prevalence |
 
-Do not invent unavailable observation channels or implementation guarantees. An explicitly fixed product, provider or benchmark may be evaluated as requested; portability means isolating those choices from reusable task semantics, not erasing the user's constraints.
+Do not invent unavailable observation channels or implementation guarantees. Respect any fixed product, provider or benchmark. Keep those choices separate from reusable task rules.
 
 ## Audit a result before redesigning the eval
 
@@ -28,48 +26,44 @@ Do not invent unavailable observation channels or implementation guarantees. An 
 
 ## Reusable case contract
 
-Record meaningful subsets of:
+Choose what the case needs.
 
 - Stable case/version, origin, root/source grouping, split and licensing/privacy constraints.
 - Visible request or input, intended user outcome, target semantics and relevant time.
-- Input data or initial world; environment prerequisites and controlled external events.
+- Input data or initial state, prerequisites and controlled external events.
 - Authority/allowed paths, material constraints and protected behavior if applicable.
 - Desired outputs/effects, acceptable limited outcomes and disallowed outcomes.
 - Independent labels/oracle, evidence requirements, semantic rubric and uncertainty states.
 - Eligibility/capability requirements, budgets, termination and observation horizon.
-- Links/digests to actual immutable artifacts; illustrative references are marked as such.
+- Links or digests for immutable artifacts. Mark illustrative references.
 
-A minimal illustrative case can fit in one line. “Can I return this on day 16?” Given a 14-day window and no exceptions, “yes, within 30 days” fails even if the answer cites the right page. A paraphrase of the applicable limit and a correct decision pass. With no source available, specify how to handle insufficient evidence.
+“Can I return this on day 16?” Given a 14-day window and no exceptions, “yes, within 30 days” fails even if the answer cites the right page. A paraphrase of the applicable limit and a correct decision pass. With no source available, specify how to handle insufficient evidence.
 
-Hide answers and future test instances, not the requirements necessary to understand the task. A reference answer or trajectory is one valid solution unless exact form/order is itself part of the task. Require temporal order only where correctness or policy needs it.
+Hide answers and future test cases. Show the requirements needed to understand the task. A reference answer or trajectory is one valid solution unless exact form/order is itself part of the task. Require temporal order only where correctness or policy needs it.
 
-For portability, separate:
+Keep the domain case independent of the implementation. A participant adapter presents the request and captures native behavior. An environment profile records capabilities, IDs and protocol details. An evidence adapter maps observed facts without inventing actions or correcting scope. Keep scoring independent and report how you aggregate results.
 
-1. **Domain case:** goals, constraints, input/world semantics and scoring.
-2. **Participant adapter:** presents the request and captures the participant's native behavior.
-3. **Environment/binding profile:** real capabilities, IDs, protocol and implementation semantics.
-4. **Evidence adapter:** faithful mapping of observed facts; no filling in missing actions or fixing scope.
-5. **Oracle/grader and reporter:** independent checks and transparent aggregation.
-
-A simple classifier need not implement five software components. These are separable responsibilities, not a mandatory architecture or library dependency.
+A classifier can cover these responsibilities without five separate software components.
 
 ## Outcomes, uncertainty and denominators
 
-Define a result model appropriate to the task. A useful pattern separates:
+Record three kinds of evidence separately.
 
-- task result: fulfilled, appropriate abstention/handoff, known failure, unresolved or unsupported;
-- measurement: pass/fail, inconclusive, or invalid because of a confirmed evaluation defect;
+- task result: fulfilled, appropriate abstention/handoff, known failure, unresolved or unsupported.
+- measurement: pass/fail, inconclusive, or invalid because of a confirmed evaluation defect.
 - per-constraint observations, violations, evidence coverage and attribution confidence.
 
-Classify at the level of the claim. Correctly reporting an unknown outcome can satisfy a decision/communication requirement without fulfilling the operational goal. Missing truth does not justify a fabricated conclusion. An unknown required safety predicate prevents a safety-pass claim, even if utility is observed. A known violation is not erased by another grader's failure.
+Classify at the level of the claim. Correctly reporting an unknown outcome can satisfy a decision/communication requirement without fulfilling the operational goal. Missing truth does not justify a fabricated conclusion. An unknown required safety predicate prevents a safety-pass claim, even if utility is observed.
 
-Determine task eligibility before seeing results. Unexpected lack of an advertised required capability stays visible; a condition cannot improve its score by declaring failed cases unsupported afterward. Use separate coverage reporting for capabilities excluded in advance.
+Keep known violations even if another grader fails.
 
-Maintain scheduled, evaluated, invalid, unknown and unsupported counts with reasons. Product failures and budget exhaustion are not automatically evaluator defects. Preserve originals and link reruns; a rerun policy cannot quietly select the best attempt. Different metrics may have different declared denominators, but none may hide inconvenient records.
+Determine task eligibility before seeing results. Unexpected lack of an advertised required capability stays visible. A condition cannot improve its score by declaring failed cases unsupported afterward. Use separate coverage reporting for capabilities excluded in advance.
+
+Maintain scheduled, evaluated, invalid, unknown and unsupported counts with reasons. Product failures and budget exhaustion are not automatically evaluator defects. Preserve originals and link reruns. A rerun policy cannot quietly select the best attempt. Different metrics may have different declared denominators, but none may hide inconvenient records.
 
 ## Acceptance and reporting
 
-Choose limits from risk, baseline performance, operating costs and uncertainty; do not import numerical gates from another domain. A pilot may determine a justified policy before confirmatory testing. If evidence cannot establish the gate, report inconclusive rather than adjusting the gate after the result.
+Choose limits from risk, baseline performance, operating costs and uncertainty. Do not import numerical gates from another domain. A pilot may determine a justified policy before confirmatory testing. If evidence cannot establish the gate, report inconclusive rather than adjusting the gate after the result.
 
 Report primary metrics and numerators/denominators, critical slices, unknowns/exclusions, uncertainty, costs, coverage and failure evidence. Separate exploratory findings from confirmatory decisions. Prevent a composite score from hiding an unacceptable failure dimension. State what the result does and does not establish.
 
