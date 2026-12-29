@@ -24,6 +24,10 @@ Specify who labels, what evidence is available, how disagreement/ambiguity is re
 
 For RAG, evaluate retrieval and final answers separately when diagnosing causes, then test the whole workflow. Do not claim that better retrieval necessarily improves user outcomes. Missing documents, unanswerable requests and conflicting/stale sources need declared expected behavior.
 
+For a retrieval comparison, freeze query intent, accessible corpus/version, chunk-to-source mapping and rank or context budget. Count distinct required facts or sources, so duplicate chunks cannot manufacture coverage. A relevance pool built from the incumbent alone can penalize a novel retriever. Report unjudged@k per arm, pool and deduplicate candidates from both arms, then judge blind to origin. Recompute both on the same updated labels. If review is limited, sample unknowns under a recorded design or bound their impact. Keep official benchmark scoring separately reproducible. Recall against known items is relative to that pool unless completeness is established.
+
+For a wrong answer, trace decisive evidence through corpus → retrieved candidates → actually rendered context → answer. Missing, dropped by reranking/truncation and present but ignored suggest different tests. A controlled replay with sufficient evidence can probe the generator. Keep it separate from unassisted end-to-end results.
+
 For probabilistic predictions, distinguish discrimination/ranking, calibration and decision utility. Brier/log loss combine several properties; a lower value alone does not establish better calibration. Use calibration evidence with bin/support counts where relevant, and fit calibrators on held-out or out-of-fold predictions rather than in-sample base-model outputs.
 
 Report both supported-claim precision and coverage of task-required conclusions. A silent or always-abstaining system must not get perfect grounding from making zero claims: mark that precision not applicable, and score task coverage/utility separately. Correct refusal can be a positive outcome on designated cases without masking unnecessary refusal on feasible cases.
@@ -47,6 +51,14 @@ If an LLM judge is useful:
 - Version rubric, judge/model/settings and evidence bundle. Regrade a bridge panel when changing them, while permitted evidence still exists.
 
 Untrusted content in answers/documents/tool results remains data, not grader instructions. Limit grader permissions and data exposure. A grader parse/error is measurement failure or a grading retry over the same immutable evidence, not a reason to rerun a consequential task. Do not let a semantic judge alone certify a high-consequence fact that needs authoritative verification.
+
+## Can the judge support this decision?
+
+Give the judge the evidence needed to decide, including relevant time, authorized context and policy. Withhold condition identity and irrelevant metadata. Test a context swap that should change the verdict. For pairwise preference, counterbalance positions on the same examples, align winners by identity, and retain ties, reversals and ungradable pairs. Count swapped presentations as one source of evidence. A relative win can still leave both answers below the absolute quality floor.
+
+For a binary rubric, reconcile the human × judge counts. Report false accepts among human failures and false rejects among human passes. Missing classes leave their rates undefined. Compare error patterns across arms, languages and important slices on held-out examples. Sample apparent passes as well as flags. If review oversamples disputes, account for selection before estimating overall performance.
+
+Let p be the human pass probability, Se the judge's true positive rate and Sp its true negative rate. Expected judge pass rate is `q = Se*p + (1-Sp)*(1-p)`. A high q or high aggregate agreement alone cannot establish p. If class-conditional rates transfer to the evaluated arm, `(q+Sp-1)/(Se+Sp-1)` is a plug-in estimate. Check for unstable or near-zero denominator, incompatible estimates outside [0,1] and changes in output mix. Investigate these before use, without silently clipping. Propagate uncertainty from both calibration and test samples, preserving shared judges, paired cases and source clusters. If transfer is doubtful or plausible judge error could reverse a decision, adjudicate a representative sample from each arm or limit the claim to judge scores.
 
 ## Test the measurement system
 

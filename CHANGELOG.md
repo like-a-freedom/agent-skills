@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `eval-design` v1.2 adds guidance on incomplete retrieval labels, judge error, paired sample sizes, missing results, noninferiority and production experiments. Expand the behavioral suite from two to ten tasks and score decisions instead of file reads.
+
 ## 2.0.0 — 2026-12-13
 
 - Move `mcp-design/` and `eval-design/` under `skills/` (`skills/mcp-design/`, `skills/eval-design/`) to match the canonical Agent Skills layout, enable `tome` sparse-checkout without full-clone fallback, and support `npx skills add`.

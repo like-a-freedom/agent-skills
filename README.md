@@ -12,7 +12,7 @@ Each skill keeps its `SKILL.md` entrypoint short (32–48 lines) and puts detail
 | Skill | Version | Reviewed | Covers |
 |---|---|---|---|
 | [`mcp-design`](skills/mcp-design/SKILL.md) | 2.7 | 2026-12-13 | Tool names, schemas, structured responses, approval flows, protocol compatibility, security boundaries, verification |
-| [`eval-design`](skills/eval-design/SKILL.md) | 1.1 | 2026-11-24 | Decision-first eval specs, datasets and graders, statistics and sample sizes, agent/tool evals, benchmark audits |
+| [`eval-design`](skills/eval-design/SKILL.md) | 1.2 | 2026-12-29 | Eval specs, benchmark audits, judge calibration, paired comparisons, agent outcomes, production regressions and rollout decisions |
 
 <details>
 <summary>Skill contents and reference map</summary>
@@ -26,11 +26,12 @@ Each skill keeps its `SKILL.md` entrypoint short (32–48 lines) and puts detail
   - [`skills.md`](skills/mcp-design/references/skills.md): reusable workflows and the MCP Skills extension
   - [`file-transfer.md`](skills/mcp-design/references/file-transfer.md): file uploads outside context and host tool search
   - [`verification.md`](skills/mcp-design/references/verification.md): contract checks and transport-level test scenarios
-- **eval-design** (`skills/eval-design/SKILL.md` + 6 references + `agents/openai.yaml` + `evals/evals.json`)
+- **eval-design** (`skills/eval-design/SKILL.md` + 7 references + `agents/openai.yaml` + `evals/evals.json`)
   - [`design-contract.md`](skills/eval-design/references/design-contract.md): decision-first specification, portable tasks, acceptance policy
-  - [`data-and-graders.md`](skills/eval-design/references/data-and-graders.md): datasets, labels, retrieval/generation scoring, judge validation
-  - [`statistics-and-comparisons.md`](skills/eval-design/references/statistics-and-comparisons.md): sample size, confidence intervals, model comparisons, release gates
+  - [`data-and-graders.md`](skills/eval-design/references/data-and-graders.md): incomplete relevance labels, answer scoring, judge bias and uncertainty
+  - [`statistics-and-comparisons.md`](skills/eval-design/references/statistics-and-comparisons.md): paired sample sizing, missing outcomes, confidence intervals and noninferiority
   - [`agents-and-tools.md`](skills/eval-design/references/agents-and-tools.md): multi-step agents, stateful side effects, MCP/cross-harness evals
+  - [`production.md`](skills/eval-design/references/production.md): trace analysis, regression checks, field experiments and selection bias
   - [`maintenance-and-sources.md`](skills/eval-design/references/maintenance-and-sources.md): freshness triggers, benchmark drift, production monitoring
   - [`worked-designs.md`](skills/eval-design/references/worked-designs.md): concrete reference examples
 

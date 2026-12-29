@@ -10,6 +10,12 @@ Record primary metrics, unit, eligible population, baselines, grouping, repetiti
 
 Use a pilot or domain variance estimates to plan sample size for a meaningful effect/margin and desired uncertainty. No universal number of tasks or repeats is appropriate. More repeats estimate execution variation, not missing population diversity. Do not tune the final design repeatedly on the same holdout and retain an unseen-test claim.
 
+## Turn a budget into an estimate
+
+Distinguish estimation precision from power to detect a change. For independent matched binary cases let D = candidate − baseline per case, taking values −1, 0, +1. With pilot discordance fraction q and mean difference d, the plug-in variance of D is q − d². Marginal success rates alone do not identify q. For a rough two-sided 95% half-width h on the mean difference, plan `ceil(1.96² * (q - d²) / h²)` independent pairs using proportions. For instance, q=.20, d=0 and h=.04 suggest 481 pairs, before losses. This large-sample approximation can fail with sparse discordance or a tiny pilot. Vary uncertain inputs and validate the plan.
+
+For power, specify the null boundary, plausible alternative, alpha, sidedness and desired power. Simulate independent roots with paired outcomes, within-root dependence, missingness and the planned analysis. Vary the number of roots until false approvals at the boundary and power at the alternative meet the design targets. A zero-variance pilot cannot justify zero cases. With a fixed budget, report attainable precision or detectable effect and which claim must narrow.
+
 ## Independent unit and aggregation
 
 Repeated calls, turns, paraphrases and shared-source variants are not automatically independent observations. Preserve hierarchical grouping (for example source/root episode → instance → repeat). Choose the independent resampling unit accordingly; simple row bootstrap can understate uncertainty.
@@ -31,6 +37,8 @@ Keep resource semantics comparable: total compute/time/context/calls/assistance,
 Use uncertainty methods that fit the sampling design and outcome: appropriate proportion intervals, paired differences or grouped/cluster resampling. Exact McNemar applies to one prespecified binary outcome per independent matched pair, not every repeated rollout or tool call. A paired bootstrap must retain within-cluster pairs/repeats. Few independent clusters can make a nominal interval unreliable; narrow the conclusion or collect more independent data.
 
 Maintain a scheduled ledger. Inconclusive/invalid/unsupported records cannot disappear from a headline denominator because one condition produced more of them. For outcome-eligible N, let S be established safe successes, F established non-successes and U genuinely unknown outcomes: N=S+F+U. Show S/N and, when useful, identification bounds [S/N,(S+U)/N]. Those bounds are not confidence intervals. Known violations/non-successes do not become unknown due to another grader's error.
+
+For two arms on the same eligible cases, bound the change directly. A known binary outcome has identical lower and upper values, an unknown has [0,1]. Average `candidate_low − baseline_high` and `candidate_high − baseline_low` with the prespecified weights. These are worst/best cases given only those ranges. Report the assumptions needed to narrow them. If even the observed-data range crosses a gate, resolving sampling error alone cannot settle it.
 
 Complete-case comparisons may be biased by condition-specific invalids. Resolve missing pairs or perform a predeclared missingness sensitivity analysis before a final noninferiority claim. Report evaluable-only rates as explicitly conditional secondary results. Keep originals when rerunning and apply a prespecified retry policy rather than selecting successful runs.
 
@@ -55,5 +63,7 @@ This calculation cannot certify deployment risk from correlated, curated or adap
 ## Decisions
 
 Choose utility targets, noninferiority margins, risk limits and precision requirements before locked testing. A statistically detectable difference may be practically irrelevant; a useful point estimate may remain too uncertain for the intended decision. Preserve material safety constraints separately from average utility.
+
+Orient the effect before testing. For higher-is-better quality let Δ = candidate − baseline and m > 0 be the largest tolerable loss. Under a strict noninferiority rule require a prespecified lower confidence bound above −m. An interval spanning −m leaves the claim unresolved, even with no significant difference from zero. An upper bound below −m is evidence of an unacceptable loss. For lower-is-better costs reverse the sign or check the upper bound against +m. Equivalence needs both bounds within their margins. Match sidedness and confidence level to the plan. Evaluate each mandatory constraint independently of any average gain.
 
 If a pilot changes a budget, threshold, oracle or selection rule, version the experimental condition and record comparability. Do not label a newly favorable retrospective threshold as a passed preregistered release gate.

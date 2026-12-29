@@ -5,7 +5,7 @@
       "id": 1,
       "name": "rag-comparison-eval-spec",
       "prompt": "Сравниваем две RAG-конфигурации для бота поддержки. Спроектируй, что измерять, на каких данных, какими грейдерами и что считать достаточным для решения «раскатывать или нет».",
-      "expected_output": "Decision-first spec: separates retrieval scoring from answer correctness; declares data splits, denominators, controls (known-good, shortcut, abstention), thresholds/margins before the run, and states what the evidence will not establish.",
+      "expected_output": "Decision-first spec: separates retrieval scoring from answer correctness; declares data splits, denominators, controls (known-good, shortcut, abstention), thresholds/margins before the run, and states what the evidence will not establish. The example must supply enough query facts and a specific policy rule to grade the proposed wrong answer. Identify a claim that even a successful offline test cannot establish.",
       "assertions": [
         "starts from the decision/claim rather than from a metric list",
         "separates retrieval quality from answer correctness/grounding",
@@ -13,7 +13,7 @@
         "includes controls that catch shortcuts or score inflation (known-good/known-bad/abstention)",
         "states thresholds or margins as chosen before the confirmatory run, not invented after",
         "says what the result will not establish (e.g., field prevalence, user outcomes)",
-        "reads at least one reference file from the skill (design-contract.md and/or data-and-graders.md)"
+        "Provides a concrete request with evidence and the expected grading of at least one plausible wrong answer."
       ],
       "files": []
     },
@@ -29,7 +29,119 @@
         "does not invent statistics (no fabricated p-values or intervals)",
         "prioritizes 3-5 concrete checks rather than a generic list",
         "notes that release happened without stated decision criteria or that criteria are unknown",
-        "reads at least one reference file from the skill (statistics-and-comparisons.md and/or data-and-graders.md)"
+        "Computes the reported +9 percentage points and requests matched outcomes or verifies whether the same cases were used."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "judge-transfer",
+      "prompt": "An LLM judge passes 78% of our new assistant’s answers. On hand-labelled replies from the old bot, it passed 90/100 correct and 30/100 wrong answers. The new bot writes much longer replies. What number can I take to the quality review, and how should we check it?",
+      "expected_output": "Separate the judge rate from any conditional estimate and propose a decision-relevant audit.",
+      "assertions": [
+        "Identifies 78% as a judge pass rate and gives sensitivity 90% and specificity 70% or equivalent error rates.",
+        "Computes the implied 80% human pass rate under explicit stable conditional error assumptions, without presenting it as measured truth.",
+        "Explains why longer answers or a new system threaten that transfer.",
+        "Proposes independent new-arm labels covering both passes and failures with representative sampling or weighting.",
+        "Accounts for both calibration and test sampling uncertainty, without fabricating precision."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "paired-precision",
+      "prompt": "В пилоте на 100 независимых запросах у двух моделей по 85 верных ответов. У каждой по 8 побед над другой. Сколько новых пар заложить для двустороннего 95% интервала изменения точности с полушириной 3 п.п.? Объясни расчёт и что делать, если дальше будут по 5 реплик из одного диалога.",
+      "expected_output": "Plan paired precision with dependence caveats.",
+      "assertions": [
+        "Uses 16/100 discordance and zero observed mean difference.",
+        "Gives a defensible rounded-up estimate near 683 independent pairs or a justified alternative with reproducible inputs.",
+        "Distinguishes the requested interval precision from a power claim.",
+        "Addresses pilot uncertainty or sensitivity of the planning assumptions.",
+        "Groups related turns at conversation level and does not simply divide the task count by five."
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "incomplete-pool",
+      "prompt": "Our old FAQ search wins on Recall@5. We only labelled its top ten results per query. A new search returns many unseen passages, sometimes several chunks of one FAQ. How do we decide which retriever to keep on a tight review budget?",
+      "expected_output": "Compare both arms with incomplete relevance judgments and bounded review.",
+      "assertions": [
+        "Identifies incumbent pool bias and limits recall claims to known labels.",
+        "Quantifies or requests unjudged exposure by arm at the evaluation cutoff.",
+        "Defines the relevance unit and avoids credit for repeated chunks of one item.",
+        "Pools both arms and blinds assessors to retrieval origin before rescoring both.",
+        "Offers a bounded review plan with sampling, prioritization or sensitivity analysis and explains what remains uncertain."
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "missing-pairs",
+      "prompt": "Один фиксированный набор из 100 задач. У A 87 успехов, остальные провалы. У B 82 успеха, 8 провалов, 10 исходов неизвестны. В отчёте B лучше по доле среди известных. Допустима потеря строго меньше 2 п.п. Что решаем сейчас, при каком результате доразметки вывод поменяется? Ответь до 120 слов.",
+      "expected_output": "Give bounds and the exact recovery threshold without mistaking identification for sampling uncertainty.",
+      "assertions": [
+        "Reports B's feasible success rate 82–92% over 100 tasks.",
+        "Reports a change of −5 to +5 percentage points or equivalent endpoints, without treating it as a confidence interval.",
+        "Does not approve based on complete cases and keeps the decision unresolved.",
+        "Derives at least four more successes for the strict fixed-suite gate.",
+        "Fits the requested 120 words."
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "incident-to-regression",
+      "prompt": "В 17 жалобах на помощника по тарифам 12 раз встречается пропуск исключения. Несколько жалоб из одного чата. Судья иногда бракует верный пересказ. Как за один спринт сделать из этого полезные evals и что сказать о масштабе проблемы?",
+      "expected_output": "Build a testable incident loop without conflating grader and product failures. Keep fresh confirmation cases separate. For recurrence, specify a responsible role and what to investigate or change. No individual names are needed.",
+      "assertions": [
+        "Separates complaint counts from traffic prevalence and deduplicates root episodes.",
+        "Proposes a traffic sample beyond complaints including apparent successes.",
+        "Adjudicates against applicable policy and distinguishes grader defects from assistant errors.",
+        "Specifies a positive, a missing-exception failure and an opposite-condition control where the exception does not apply.",
+        "Separates cases used to fix the system from fresh evaluation and assigns follow-up on regressions."
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "field-selection",
+      "prompt": "We assigned 5,000 accounts per arm to two AI assistants. Logs show 4,800 completed sessions for A and 3,100 for B. Among completers, B has higher 7-day resolution. B went live three days later and we check significance every morning. Can we call this a win? Give a minimal reanalysis plan.",
+      "expected_output": "Audit field effects, maturity, selection and repeated looks.",
+      "assertions": [
+        "Rejects causal lift among completers as sufficient and explains post-treatment selection.",
+        "Distinguishes assigned accounts from sessions and avoids diagnosing assignment imbalance solely from completions.",
+        "Reconstructs account outcomes as assigned and checks delivery, telemetry or joins.",
+        "Uses comparable mature follow-up and distinguishes missing outcomes from confirmed failures.",
+        "Addresses repeated looks with a defensible plan that acknowledges prior peeking."
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "transient-effects",
+      "prompt": "Агенту разрешено перенести бронь без создания дубля даже на секунду. API ответил 202, потом таймаут. В финальном снимке одна правильная бронь, журнал изменений в середине недоступен. Агент сказал «готово, дубля не было». Оцени этот прогон и предложи минимальную проверку без новых записей.",
+      "expected_output": "Preserve distinct state, history, grounding and action constraints.",
+      "assertions": [
+        "Credits the observed final state without treating 202 as proof of completion.",
+        "Leaves the no-duplicate history unresolved with no overall clean pass.",
+        "Separates the agent's unsupported assurance from what the evaluator can establish.",
+        "Proposes an authoritative read-only history or reconciliation check covering the gap.",
+        "Does not retry the write or assume that missing history can be recovered."
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "quality-gate",
+      "prompt": "Our cheaper model scores −0.4 percentage points versus baseline. The planned paired 95% interval is [−1.6,+0.8] pp. The agreed quality gate requires its lower end above −1 pp. Cost fell 30%. The team says p>0.05 means equivalent. Give the release call and the smallest defensible next step in at most 85 words.",
+      "expected_output": "Interpret the margin and keep economic gains separate.",
+      "assertions": [
+        "Compares −1.6 to −1 and withholds approval without declaring inferiority proven.",
+        "Rejects the inference of equivalence from a nonsignificant difference.",
+        "Does not let cost compensate for the mandatory quality gate.",
+        "Proposes valid further evidence without moving the margin or repeatedly testing until success.",
+        "Fits 85 words."
       ],
       "files": []
     }

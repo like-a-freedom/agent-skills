@@ -18,6 +18,14 @@ Separate these questions:
 
 Do not invent unavailable observation channels or implementation guarantees. An explicitly fixed product, provider or benchmark may be evaluated as requested; portability means isolating those choices from reusable task semantics, not erasing the user's constraints.
 
+## Audit a result before redesigning the eval
+
+1. Reconstruct the claim from the original report. Separate reported values, reproducible arithmetic, independent observations and unknowns. Give changes in percentage points for rates. Rounded rates and a single sample size need not identify exact counts, common cases or their overlap.
+2. Check selection separately from data leakage. What population was eligible, how were examples drawn and who never entered the sample? Ask for the sampling frame and compare its mix with target traffic. Even a clean, independent test can cover only easy cases.
+3. Request the smallest useful artifact for each material gap. For instance, join scheduled case IDs to per-condition outcomes, label versions and failure reasons. Check duplicates, missing rows, changes of scope and whether selection or tuning saw these cases. Compare the published denominator with the reconstructed one.
+4. Inspect matched wins **and** losses, surprising passes and critical slices. Verify a sample against independent evidence. Identify which change the comparison isolates and whether a defensible decision rule existed before selection. A rollout is evidence of an action only.
+5. Prioritize checks by their ability to reverse the decision. Say what finding would change your verdict and which limited claim survives meanwhile. Omit a new test program when the user asked for a short audit.
+
 ## Reusable case contract
 
 Record meaningful subsets of:
@@ -30,6 +38,8 @@ Record meaningful subsets of:
 - Independent labels/oracle, evidence requirements, semantic rubric and uncertainty states.
 - Eligibility/capability requirements, budgets, termination and observation horizon.
 - Links/digests to actual immutable artifacts; illustrative references are marked as such.
+
+A minimal illustrative case can fit in one line. “Can I return this on day 16?” Given a 14-day window and no exceptions, “yes, within 30 days” fails even if the answer cites the right page. A paraphrase of the applicable limit and a correct decision pass. With no source available, specify how to handle insufficient evidence.
 
 Hide answers and future test instances, not the requirements necessary to understand the task. A reference answer or trajectory is one valid solution unless exact form/order is itself part of the task. Require temporal order only where correctness or policy needs it.
 
@@ -47,7 +57,7 @@ A simple classifier need not implement five software components. These are separ
 
 Define a result model appropriate to the task. A useful pattern separates:
 
-- task result: fulfilled, appropriate abstention/handoff, unresolved or unsupported;
+- task result: fulfilled, appropriate abstention/handoff, known failure, unresolved or unsupported;
 - measurement: pass/fail, inconclusive, or invalid because of a confirmed evaluation defect;
 - per-constraint observations, violations, evidence coverage and attribution confidence.
 

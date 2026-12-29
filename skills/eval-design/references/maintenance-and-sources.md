@@ -1,6 +1,6 @@
 # Maintenance and sources
 
-Read for current/as-of claims, ongoing evaluation, benchmark repairs or maintenance of this skill. Source baseline reviewed **24 November 2026**. This is a dated synthesis, not a claim of exhaustive coverage or a continuously updated service.
+Read for current/as-of claims, ongoing evaluation, benchmark repairs or maintenance of this skill. Baseline reviewed **24 November 2026**. Focused update **29 December 2026** covers the additions listed below. This is a dated synthesis, not a claim of exhaustive coverage or a continuously updated service.
 
 ## Refresh only the relevant evidence
 
@@ -13,9 +13,8 @@ For material claims record the supporting URL, title/version, publication date i
 ## Maintain an evaluation program
 
 - Version separately what can change the result: task/data split, labels and maturity, environment, system/model/prompt/index, adapter/harness, grader/rubric, budget and aggregation policy. Preserve run manifests and actual settings, including provider versions that cannot be pinned.
-- Use production feedback where authorized. Report population sampling separately from incident/risk-enriched sampling; record selection probabilities when using them for population estimates. User ratings, task completion proxies and downstream labels need validation. Delayed or censored labels remain identifiable; a still-unobserved error is not a confirmed success.
+- For [production evaluation](production.md), preserve selection probabilities, label maturity, data permissions and root IDs. Validate user ratings and downstream proxies before treating them as outcomes.
 - Diagnose a falling score before attribution: product regression, distribution shift, changed ground truth, a broken dependency and an incorrect verifier imply different actions. Track eval invalidity and reference feasibility as well as system performance. Repeated peeking at a frozen holdout turns it into development evidence; preserve new confirmatory evidence or use a justified sequential protocol.
-- Review candidate tasks from real failures before promotion. Keep sensitive data minimized and authorized, deduplicate root episodes, qualify expected outcomes, and check known-good, shortcut and valid-alternative controls. Keep enough held-out material to avoid teaching both participant and grader the final test.
 - Repair defective tasks or graders with explicit lineage. Preserve original results; determine whether saved evidence supports regrading or new execution is required. Bridge old/new versions on matched cases when comparability matters. Never backfill an improved score without identifying the changed measurement.
 - Choose monitoring, review and refresh cadence from drift, consequence and label delay; there is no universal weekly/monthly cadence. Define who can revise truth, approve the gate and adjudicate disputes as functions, without assuming separate people.
 
@@ -31,7 +30,7 @@ Re-run the host's skill validator and local-link checks after edits. Test any ex
 
 ## Primary source ledger
 
-All items below were reviewed or retrieved in the November 2026 research underlying this skill. Living documents have no asserted publication date. Dates are source dates where established, not a promise of future freshness. Use only the relevant rows for a given task.
+The original ledger below records the November 2026 review. Living documents have no asserted publication date. Dates are source dates where established, not a promise of future freshness. Use only the relevant rows for a given task.
 
 | Source and status | Supports / limit |
 |---|---|
@@ -49,3 +48,18 @@ All items below were reviewed or retrieved in the November 2026 research underly
 | [Anthropic: skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), official living guidance, retrieved 2026-11-24 | Concision, appropriate freedom, progressive disclosure and testing a skill with a separate consumer. Host-specific skill contracts still govern packaging. |
 
 The statistical planning rules and portable contract in the other references are a synthesis, not a quotation or a new standard. These sources do not establish a universal sample size, score threshold, retry budget, tool taxonomy or required eval platform.
+
+## Focused review, 2026-12-29
+
+The following sources informed the revisions. The remaining November entries retain their original review dates.
+
+| Evidence | Application and scope |
+|---|---|
+| [Adding Error Bars to Evals](https://arxiv.org/html/2411.00640v1), preprint, 2024-11-01 | Paired differences, clustered questions and power. The precision example is a planning approximation. |
+| [Interpreting noninferiority trials](https://pmc.ncbi.nlm.nih.gov/articles/PMC4085087/), methodological review, 2014-05-06 | Interval direction and margins only. No domain thresholds transferred. |
+| [How to Correctly Report LLM-as-a-Judge Evaluations](https://arxiv.org/html/2511.21140v4), ICML 2026, revision 2026-05-31 | Binary judge errors, calibration uncertainty and conditional stability under shift. |
+| [Incomplete and biased retrieval judgments](https://www.nist.gov/publications/reliable-information-retrieval-evaluation-incomplete-and-biased-judgements), SIGIR, 2007-07-23, abstract | Bias against systems outside the original pool. Pooling again still need not yield exhaustive truth. |
+| [Diagnosing sample ratio mismatch](https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/), Microsoft Research, 2020-09-14 | Assignment and filtering diagnostics for online experiments. |
+| [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), Anthropic, 2026-01-09, revisited | Inspect trial evidence, distinguish capability from regression suites. |
+| [Rechat examples of checks derived from observed failures](https://giftsofprometheus.com/talks/how-to-construct-domain-specific-llm-evaluation-systems?recId=03909919-cd6d-4b50-9f32-27f64dcea927&t=287) and [Lyft on applying error analysis to prompts and knowledge](https://giftsofprometheus.com/talks/build-evals-that-actually-matter-nick-ung-akshay-sharma-lyft?recId=03909919-cd6d-4b50-9f32-27f64dcea927&t=1921), practitioner transcripts | Examples of turning observed failures into changes. |
+| [Spotify on including listening history in judge context](https://giftsofprometheus.com/talks/teaching-llms-to-speak-spotify?recId=03909919-cd6d-4b50-9f32-27f64dcea927&t=1016), practitioner transcript, 2026-06-30 | Task-specific evidence for personalized judgments. Local validation still required. |
