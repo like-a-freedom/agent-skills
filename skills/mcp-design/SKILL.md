@@ -1,32 +1,39 @@
 ---
 name: mcp-design
-description: "Design, review, and improve MCP servers and tools: tool names, schemas, responses, user approval flows, compatibility, and verification. Use when building or reviewing an MCP server surface, or diagnosing wrong tool selection, empty responses, or missing confirmation before dangerous actions. Not for: implementing MCP clients or transports, or debugging a running server."
+description: "Design or review MCP servers, tools, resources and prompts. Use for wrong tool selection, empty results, elicitation, approval flows, safe writes, MCP authorization, discovery and caching, protocol migrations, optional extensions and conformance reviews. Skip generic API design, client-only implementation and unrelated runtime debugging."
 metadata:
-  version: "2.7"
-  knowledge-reviewed: "2026-12-13"
+  version: "2.8"
+  knowledge-reviewed: "2026-12-29"
   tags: ["mcp", "ai-agents", "tool-design", "intent-driven", "conformance"]
 ---
 
 # MCP server design
 
-Design for the user's intent and the target clients' actual capabilities. Preserve existing public contracts unless a migration is in scope. Treat MCP requirements, optional extensions, host behavior, and local conventions as distinct; check the relevant protocol revision and implementation before making compatibility claims.
+Start from the user job and the actual host, transport, permissions and existing contract. Preserve public behavior unless migration is in scope. Use a tool for an action or query, a resource for addressable context, a prompt for a user-selected template and a skill for a reusable procedure. Prefer a local script for deterministic local work when that fits the request.
 
-## Workflow
+## Establish the contract
 
-1. Identify user goals, target clients (including programmatic or Codemode hosts), transports, permissions, and existing surface. Say so when a local CLI or script fits a recurring local workflow better than MCP. Map representative requests to tools; combine deterministic steps when useful, and keep variable decisions available to the agent.
-2. Design names, descriptions, schemas, results, and errors around those goals. Put argument constraints in schemas, selection boundaries in descriptions, and result-specific next steps in responses. Keep security and validation in the server even if a skill describes the workflow.
-3. Check security boundaries, write safety, latency, and compatibility where relevant. Do not promise actions, data, recovery tools, or protocol features the implementation cannot provide.
-4. Exercise representative requests through the actual transport and compare responses with authoritative state. For writes, use authorized isolated data. Report untested clients, transports, and unsupported capabilities.
+- Pin the supported revisions, optional capabilities, SDK version/configuration and host. Separate protocol requirements, recommendations, host behavior and local design choices. A modern SDK alone proves none of the negotiated behavior.
+- Reviewed against MCP `2026-07-28`. For “latest”, migrations or conformance claims, resolve the [published specification](https://modelcontextprotocol.io/specification/latest), compare the [changelog](https://modelcontextprotocol.io/specification/latest/changelog), dated schema and applicable sections. Check extension status separately. Report the date, conflicts or unavailable evidence. Do not silently import draft behavior or upgrade a pinned client.
+- For wire examples, give the targeted revision and distinguish a full message from a result fragment. Keep authorization, argument validation and write safety on the server. Missing support must lead to a usable fallback or an explicit limitation before work starts.
 
-## Load only the relevant guidance
+## Read only the relevant branches
 
-- For tool contracts, annotations, implementation boundaries, safe writes, or performance, read [tool design](references/tool-design.md).
-- For authentication, untrusted inputs, external access, or launch configuration review, read [security](references/security.md).
-- For dual-era server or client compatibility across MCP 2026-07-28 and earlier revisions, read [protocol compatibility](references/protocol-compatibility.md).
-- For reusable workflows or the Skills extension, read [skills](references/skills.md).
-- For long-running Tasks, read [tasks](references/tasks.md).
-- For client input and approval, read [elicitation](references/elicitation.md).
-- For file transfer, tool search, or context cost, read [files and context cost](references/file-transfer.md).
-- For conformance checks, realistic scenarios, and regression cases, read [verification](references/verification.md).
+| Decision | Guidance |
+|---|---|
+| Tool selection, schemas, result compatibility, errors, safe writes, performance | [Tool design](references/tool-design.md) |
+| Requests, HTTP headers, cancellation, errors by layer, modern and legacy clients | [Protocol compatibility](references/protocol-compatibility.md) |
+| Discovery, resources, prompts, pagination, cache isolation, change streams | [Discovery and caching](references/discovery.md) |
+| OAuth, external access, untrusted data or static launch review | [Security](references/security.md) |
+| Approval, missing inputs, multi round-trip requests (MRTR) | [Elicitation](references/elicitation.md) |
+| Long-running work, polling, task input or cancellation | [Tasks](references/tasks.md) |
+| Remote workflows and file integrity | [Skills](references/skills.md) |
+| Interactive apps, upstream events, server cards or extension maturity | [Extensions](references/extensions.md) |
+| Uploads, downloads, tool search or context cost | [Files and context](references/file-transfer.md) |
+| Evidence, conformance suites, real client checks or behavioral evals | [Verification](references/verification.md) |
 
-Deliver only what the user requested. For a proposed interface, include the intent, tool contract, representative success and failure responses, and unresolved compatibility or implementation risks. For a review, prioritize actionable findings and evidence.
+## Deliver and verify
+
+For a design, give concrete contracts and success and failure examples. End a proposed migration or write design with the specific unverified client, transport or capability and the check needed. Do this even if the answer is brief. For an audit, prioritize the observed defect, its consequence, the smallest fix and a test that would catch recurrence. Keep narrow answers narrow.
+
+When implementation testing is in scope, exercise the supported transport and compare effects with authoritative state using authorized isolated data. Distinguish proposed tests, schema checks and executed scenarios. Name untested hosts and versions. Never replay a consequential operation merely to check whether it succeeded.

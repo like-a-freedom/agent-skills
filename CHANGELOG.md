@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `mcp-design` v2.8 checks MCP `2026-07-28` against dated schemas and separates core, legacy and extension behavior. Expand guidance and behavioral tests for HTTP errors, cache isolation, cancellation, OAuth, task input and file transfers.
+
 - `eval-design` v1.2 adds guidance on incomplete retrieval labels, judge error, paired sample sizes, missing results, noninferiority and production experiments. Expand the behavioral suite from two to ten tasks and score decisions instead of file reads.
 
 ## 2.0.0 — 2026-12-13

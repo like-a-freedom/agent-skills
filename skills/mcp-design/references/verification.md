@@ -2,6 +2,12 @@
 
 Use checks that cover the change and its failure modes. A descriptor snapshot detects surface drift but cannot establish correct results or user intent coverage.
 
+## Checking a specification claim
+
+1. Resolve [latest](https://modelcontextprotocol.io/specification/latest) to a dated revision and compare it with the requested support matrix. Check the owning section, [versioned TypeScript and JSON schemas](https://github.com/modelcontextprotocol/modelcontextprotocol/tree/main/schema), [published changes](https://modelcontextprotocol.io/specification/latest/changelog), [deprecated features](https://modelcontextprotocol.io/specification/2026-07-28/deprecated) and any [extension status](https://modelcontextprotocol.io/extensions/overview). Record the resolved revision, retrieval date and implementation version. A [draft change](https://modelcontextprotocol.io/specification/draft/changelog) or accepted proposal alone does not amend a deployed contract.
+2. For each disputed claim identify the actor, triggering condition, requirement strength (MUST, SHOULD, MAY), evidence and counterexample. Compare the full wire exchange, including HTTP status, headers and body. Use the dated TypeScript schema as the source for message shapes. A shortened documentation example can omit mandatory metadata. Generated schemas can admit illegal values, e.g. an unknown result discriminator or an interim result with neither input nor state. Check prose invariants independently. State unresolved discrepancies.
+3. For an actual implementation, use a pinned [official conformance runner](https://github.com/modelcontextprotocol/conformance) and appropriate isolated fixtures when available. Check the installed CLI. In the reviewed runner, `--requirements <revision>` selects the frozen set instead of suite/version/scenario selectors. A current suite filtered with `--spec-version` answers a different question. Separate client and server, extension failures, skipped checks and expected failures from required passes. A green core score cannot certify every extension or host.
+
 ## Contract checks
 
 - Compare advertised input types, bounds, defaults, and output schemas with actual validation and responses, including `structuredContent` across empty, small probe, and full or paginated result sizes. Check that referenced tools and recovery paths exist.
@@ -23,5 +29,5 @@ Use when changing tool discovery or workflow usability, or when claiming an impr
 
 - Fix representative user requests, data snapshots, and expected outcomes before comparing versions. Include simple and multi-step tasks, selection boundaries, and unsupported requests. For example, distinguish “list invoices” from “send an invoice” and verify the resulting state.
 - Let the agent use the public interface without implementation hints or expected answers. Verify outcomes against independent evidence: exact values where appropriate, structured checks or state assertions for richer results. Use authorized disposable data for writes.
-- Compare under the same model, host, permissions, and time and token limits. Record success, tool selection, calls, latency, and context cost; repeat cases when variability could change the conclusion.
+- Score observable effects across valid paths, including a different successful trajectory and a convincing but false success message. Compare under the same model, host, permissions, and time and token limits. Record success, tool selection, calls, latency, and context cost; repeat cases when variability could change the conclusion.
 - Separate server defects, agent mistakes, and environment failures. Keep failures and timeouts in the report; distinguish an unrun case from a failed one. Report the sample and limits instead of generalizing from a few successes.

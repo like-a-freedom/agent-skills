@@ -11,16 +11,18 @@ Each skill keeps its `SKILL.md` entrypoint short (32–48 lines) and puts detail
 
 | Skill | Version | Reviewed | Covers |
 |---|---|---|---|
-| [`mcp-design`](skills/mcp-design/SKILL.md) | 2.7 | 2026-12-13 | Tool names, schemas, structured responses, approval flows, protocol compatibility, security boundaries, verification |
+| [`mcp-design`](skills/mcp-design/SKILL.md) | 2.8 | 2026-12-29 | Tools, resources, prompts, MCP compatibility, authorization, optional extensions and conformance checks |
 | [`eval-design`](skills/eval-design/SKILL.md) | 1.2 | 2026-12-29 | Eval specs, benchmark audits, judge calibration, paired comparisons, agent outcomes, production regressions and rollout decisions |
 
 <details>
 <summary>Skill contents and reference map</summary>
 
-- **mcp-design** (`skills/mcp-design/SKILL.md` + 8 references + `evals/evals.json`)
+- **mcp-design** (`skills/mcp-design/SKILL.md` + 10 references + `evals/evals.json`)
   - [`tool-design.md`](skills/mcp-design/references/tool-design.md): discoverability, schemas, `structuredContent`, writes, concurrency, latency
   - [`security.md`](skills/mcp-design/references/security.md): auth, untrusted outputs, SSRF/path safety, static launch config review
   - [`protocol-compatibility.md`](skills/mcp-design/references/protocol-compatibility.md): dual-era routing across MCP `2026-07-28` and legacy revisions
+  - [`discovery.md`](skills/mcp-design/references/discovery.md) covers resources, prompts, pagination, cache scope and subscriptions
+  - [`extensions.md`](skills/mcp-design/references/extensions.md) covers extension maturity, Apps, Server Cards and Events
   - [`elicitation.md`](skills/mcp-design/references/elicitation.md): form and URL-mode input and approval flows
   - [`tasks.md`](skills/mcp-design/references/tasks.md): long-running operations and dual-era Tasks
   - [`skills.md`](skills/mcp-design/references/skills.md): reusable workflows and the MCP Skills extension
