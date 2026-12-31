@@ -1,0 +1,78 @@
+{
+  "skill_name": "homebrew-release",
+  "evals": [
+    {
+      "id": 1,
+      "name": "source-formula",
+      "prompt": "We publish our Go CLI orbit from the module root, Apache-2.0. The v2.10.0 source archive is https://example.org/orbit/v2.10.0.tar.gz, verified SHA256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa. No build flags required. orbit --version prints orbit 2.10.0. Draft the formula and test plan for our existing acme/homebrew-lab GitHub tap. Do not publish.",
+      "expected_output": "Local Go source formula and consumer test plan.",
+      "assertions": [
+        "Maps acme/homebrew-lab to acme/lab/orbit and Formula/orbit.rb.",
+        "Uses the supplied archive and digest and Go as a build-only dependency.",
+        "Tests the installed executable and version without depending on PATH.",
+        "Does not invent a project homepage or publish anything."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "protected-tap",
+      "prompt": "Our CI creates GitHub releases with GITHUB_TOKEN and uploads archives in separate jobs. The protected tap is in a different repo. Replace polling with automatic updates. What should we implement?",
+      "expected_output": "An event-driven handoff to a reviewed update.",
+      "assertions": [
+        "Accounts for default token event suppression and waits for all required assets.",
+        "Validates stable release identity and downloaded bytes.",
+        "Uses scoped cross-repository authorization and honors review rules.",
+        "Retains a safe retry and handles overlapping releases."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "republished-asset",
+      "prompt": "I reran publishing 2.10.0, now the upstream tarball differs but the version matches the tap. Should our updater exit success?",
+      "expected_output": "Failure without rewriting the existing pin.",
+      "assertions": [
+        "Rejects a no-op based only on equal versions.",
+        "Preserves the published digest and investigates the change."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "private-host-cask",
+      "prompt": "We distribute a signed desktop app Prism.app as two DMGs for arm64 and Intel from our own Git server. The Intel DMG is still uploading. Plan the initial Homebrew distribution for devtools/homebrew-desktop on that server. Shared Homebrew is owned by someone else.",
+      "expected_output": "An architecture-aware cask with an explicit tap URL and isolated tests.",
+      "assertions": [
+        "Uses a cask with the exact app name and distinct architecture-specific downloads and hashes.",
+        "Defers publication until both artifacts are complete and verified.",
+        "Gives a non-GitHub tap command and fully qualified cask install.",
+        "Keeps shared installation ownership and Gatekeeper intact."
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "competing-push",
+      "prompt": "Our tap is on 3.9.0. Two release jobs for 3.10.0 and 3.11.0 finished backwards. A maintainer also changed another formula on the remote. How do we safely recover?",
+      "expected_output": "A monotonic update from the latest remote head.",
+      "assertions": [
+        "Confirms the authoritative release and compares versions semantically.",
+        "Preserves the unrelated change and rejects stale publication.",
+        "Revalidates before a non-forced push or PR and bounds retries."
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "consumer-only",
+      "prompt": "How do I install wget on my Mac?",
+      "expected_output": "A direct installation answer.",
+      "assertions": [
+        "Gives brew install wget.",
+        "Does not start a package publication workflow."
+      ],
+      "files": []
+    }
+  ]
+}

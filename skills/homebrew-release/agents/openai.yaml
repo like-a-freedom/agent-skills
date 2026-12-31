@@ -1,0 +1,4 @@
+interface:
+  display_name: "Homebrew Release"
+  short_description: "Publish and update Homebrew taps from verified releases"
+  default_prompt: "Use $homebrew-release to package this project for Homebrew and verify its release update flow."

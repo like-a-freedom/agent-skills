@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- `homebrew-release` 1.0 covers formulas, casks, tap publication and verified release updates. Six scenarios test packaging, recovery, automation and scope.
+
 ## [2.1.0] - 2026-12-29
 
 ### Added
